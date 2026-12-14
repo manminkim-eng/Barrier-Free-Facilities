@@ -38,7 +38,7 @@ const SHOTS=[
  {id:'s08_bf',tab:'input',clip:'card:BF 인증 의무',m:[['#bfInfo','BF 인증 판정']]},
  {id:'s09_banner',tab:'input',clip:'.sum-bar-wrap',union:'.total-banner',m:[['#sb-work','공사 구분'],['#sb-target','대상 여부'],['#sb-m','의무 수'],['#sb-r','권장 수'],['#sb-bf','BF 인증'],['#banner-total','의무 · 권장'],['#banner-sub','BF 인증 의무']]},
  {id:'s10_a4',tab:'result',clip:'viewport',m:[['.mm-btn-print','인쇄 / PDF 저장'],['.mm-btn-jpg','JPG 저장'],['.bff-figopt','그림 부록 포함'],['#a4Page','A4 검토서']]},
- {id:'s11_a4page',tab:'result',clip:'#a4Page',m:[['a4tbl:0','사업 개요'],['#r-cond','검토조건'],['a4sub:0','1. 대상시설 판정'],['a4sub:1','2. 설치 편의시설'],['a4sub:2','3. 세부기준 체크리스트'],['a4sub:3','4. BF 인증 의무'],['a4sub:4','유의사항'],['a4sub:5','적용 법령']]},
+ {id:'s11_a4page',tab:'result',clip:'#a4Page',m:[['a4tbl:0','사업 개요'],['a4tr:검토조건','검토조건'],['a4sub:0','1. 대상시설 판정'],['a4sub:1','2. 설치 편의시설'],['a4sub:2','3. 세부기준 체크리스트'],['a4sub:3','4. BF 인증 의무'],['a4sub:4','유의사항'],['a4sub:5','적용 법령']]},
  {id:'s12_reference',tab:'reference',clip:'ref:0',union:'ref:2',m:[['ref:0','법적 근거'],['ref:1','별표 1 규모 기준'],['ref:2','별표 2 의무 · 권장 표']]},
  {id:'s13_figmodal',tab:'result',pre:"openFig(1)",wait:900,fixed:true,clip:'#fg-modal .fg-box',post:"document.querySelector('#fg-modal .fg-x').click()",m:[]},
  {id:'s14_figgal',tab:'reference',pre:"document.getElementById('figGal').scrollIntoView()",clip:'ref:3',m:[['#figOnly','설치 대상 그림만'],['#figGal','그림 모음']]},
