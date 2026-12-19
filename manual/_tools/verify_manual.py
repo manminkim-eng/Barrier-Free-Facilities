@@ -29,5 +29,5 @@ chk('매뉴얼 — 현행 법령표', '2025.11.11. 공포 · 2026.11.12. 시행'
 chk('예제 P0 · NEG', ex['P0']['FL'] and any(f['k']=='parking' and f['s']=='X' and '18-0550' in ' '.join(f['notes']) for f in ex['P0']['FL']) and ex['NEG']['J'][0]['st']=='C' and ex['NEG']['J'][0]['row'] is None)
 chk('앱 — 매뉴얼 단추', 'class="tb tb-manual"' in app and 'Barrier-Free-Facilities/manual/' in app and '매뉴얼은 인터넷 연결 시 열립니다' in app)
 sw = open(os.path.join(repo, 'sw.js'), encoding='utf-8').read()
-chk('SW — 매뉴얼 프리캐시 안 함', "'./manual" not in sw and '"./manual' not in sw and 'bff-v6.1.4' in sw)
+chk('SW — 매뉴얼 프리캐시 안 함', "'./manual" not in sw and '"./manual' not in sw and 'bff-v6.1.19' in sw)
 sys.exit(0 if ok else 1)
