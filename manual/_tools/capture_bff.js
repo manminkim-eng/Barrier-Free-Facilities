@@ -2,6 +2,7 @@
 // 2026-11-24 Ver-6.1(v6.1.4): 포트 MM_PORT(기본 8922) · 날짜 고정 2026-11-24 · s28 주차 0대 · s29 음수 입력 판정 보류 추가(판정 안내 개정 메모 · 기준표 화장실 단서는 s22 · s24에 그대로 찍힘)
 // 안전대가 · 해체감리 매뉴얼과 같은 규격: 1440×900 · DSF 1.25 · _marks.json(번호 배지 % 좌표) · _example.json(예제 검증값)
 const {chromium}=require(process.env.MM_PW||'playwright');const fs=require('fs');const path=require('path');const {setup,server}=require('./serve');
+const MMC=require('./mm_cover_hide.js');   // MM-MANUAL v1.5(72 원본) — 갑지는 기본 보임, A4 한 장 통째 그림만 cover:false 로 숨김
 const repo=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]);fs.mkdirSync(out,{recursive:true});
 const VW=1440,VH=900,DSF=1.25,PORT=+(process.env.MM_PORT||8922);
 /* 예제 A = 앱 초기값: 신축 · 민간 · 업무시설(사무소) 1,200㎡ + 휴게음식점 180㎡ · 지상 5층 · 지하 1층 · 연면적 1,680㎡ · 부설주차 14대
@@ -58,7 +59,7 @@ const SHOTS=[
 (async()=>{
  const s=await server(repo,PORT);const b=await chromium.launch();
  const ctx=await b.newContext({viewport:{width:VW,height:VH},deviceScaleFactor:DSF,serviceWorkers:'block'});await setup(ctx);
- const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+ const pg=await ctx.newPage();await MMC.init(pg);const errs=[];pg.on('pageerror',e=>errs.push(e.message));
  await pg.addInitScript(FREEZE);
  await pg.goto(`http://127.0.0.1:${PORT}/index.html`);await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(3000);
  await pg.evaluate(HELP);
@@ -68,7 +69,7 @@ const SHOTS=[
    FL:(s.FL||[]).filter(o=>o.s!=='-').map(o=>({k:o.f.k,nm:o.f.nm,s:o.s,notes:o.notes})),nM:s.nM,nR:s.nR,
    BF:s.BF?{st:s.BF.st,lines:s.BF.lines,basis:s.BF.basis}:null,uh:[0,1].map(i=>q('uh'+i)),scope:q('scopeHint'),fac:q('facPreview'),bf:q('bfInfo')};});
  const ex={A:await readEx()};const meta={};
- for(const S of SHOTS){
+ for(const S of SHOTS){await MMC.set(pg,S.cover!==false);
   if(S.tab){await pg.evaluate(t=>{switchTab(t);window.scrollTo(0,0);},S.tab);await pg.waitForTimeout(600);}
   if(S.pre){try{await pg.evaluate(S.pre);}catch(e){errs.push(S.id+' pre '+e.message);}}
   await pg.waitForTimeout(S.wait||700);
@@ -96,7 +97,7 @@ const SHOTS=[
   if(S.post){try{await pg.evaluate(S.post);}catch(e){errs.push(S.id+' post '+e.message);}await pg.waitForTimeout(500);}
  }
  const mctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,serviceWorkers:'block',isMobile:true,hasTouch:true});await setup(mctx);
- const mp=await mctx.newPage();await mp.addInitScript(FREEZE);
+ const mp=await mctx.newPage();await MMC.init(mp);await mp.addInitScript(FREEZE);
  await mp.goto(`http://127.0.0.1:${PORT}/index.html`);await mp.waitForTimeout(3000);
  await mp.screenshot({path:path.join(out,'s25_mobile_main.png')});meta['s25_mobile_main']={w:390,h:844,marks:[]};
  await mp.evaluate(()=>{const h=[...document.querySelectorAll('.card-title')].find(e=>e.textContent.trim()==='용도별 규모').closest('.card');window.scrollTo(0,h.getBoundingClientRect().top+scrollY-120);});await mp.waitForTimeout(600);
